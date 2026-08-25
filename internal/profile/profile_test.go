@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/samsa/ccp/internal/config"
+	"github.com/samsa0201/ccp/internal/config"
 )
 
 func TestBuildEnv_OverlaysProfileEnv(t *testing.T) {

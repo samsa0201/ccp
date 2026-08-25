@@ -9,7 +9,7 @@ import (
 	"github.com/charmbracelet/bubbles/textinput"
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
-	"github.com/samsa/ccp/internal/config"
+	"github.com/samsa0201/ccp/internal/config"
 )
 
 // Action identifies what the TUI resolved to when it quit: launching a

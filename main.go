@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/samsa/ccp/cmd"
+	"github.com/samsa0201/ccp/cmd"
 )
 
 func main() {

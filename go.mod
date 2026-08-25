@@ -1,4 +1,4 @@
-module github.com/samsa/ccp
+module github.com/samsa0201/ccp
 
 go 1.27.0
 

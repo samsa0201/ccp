@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/samsa/ccp/internal/config"
-	"github.com/samsa/ccp/internal/launcher"
-	"github.com/samsa/ccp/internal/profile"
-	"github.com/samsa/ccp/internal/tui"
+	"github.com/samsa0201/ccp/internal/config"
+	"github.com/samsa0201/ccp/internal/launcher"
+	"github.com/samsa0201/ccp/internal/profile"
+	"github.com/samsa0201/ccp/internal/tui"
 	"github.com/spf13/cobra"
 )
 

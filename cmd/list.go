@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"sort"
 
-	"github.com/samsa/ccp/internal/config"
+	"github.com/samsa0201/ccp/internal/config"
 	"github.com/spf13/cobra"
 )
 

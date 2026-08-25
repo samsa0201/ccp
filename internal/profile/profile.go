@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/samsa/ccp/internal/config"
+	"github.com/samsa0201/ccp/internal/config"
 )
 
 func BuildEnv(p config.Profile) []string {
