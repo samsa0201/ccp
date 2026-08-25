@@ -4,14 +4,27 @@ Launch Claude Code with preset environment variables and CLI flags.
 
 ## Install
 
+### Homebrew
+
 ```bash
-brew install samsa/tap/ccp
+brew tap samsa0201/tap
+brew trust samsa0201/tap
+brew install ccp
 ```
 
-Or build from source:
+### Go
 
 ```bash
-go install github.com/samsa/ccp@latest
+go install github.com/samsa0201/ccp@latest
+```
+
+### From source
+
+```bash
+git clone https://github.com/samsa0201/ccp.git
+cd ccp
+go build -o ccp .
+sudo mv ccp /usr/local/bin/
 ```
 
 ## Usage
