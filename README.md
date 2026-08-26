@@ -67,3 +67,23 @@ profiles:
       - "high"
     working_dir: "~/projects"
 ```
+
+## Authentication
+
+ccp always writes the key as `ANTHROPIC_API_KEY` in profiles. When the profile
+points at a non-Anthropic endpoint (OpenRouter, 9router, self-hosted proxies,
+Ollama, …), ccp automatically translates it to `ANTHROPIC_AUTH_TOKEN` before
+launching Claude Code.
+
+Why: Claude Code sends `ANTHROPIC_API_KEY` as the `x-api-key` header (the
+official Anthropic scheme), but most router gateways only accept
+`Authorization: Bearer`, which is what `ANTHROPIC_AUTH_TOKEN` produces. Without
+this translation those gateways reject the request with a 401 that Claude Code
+surfaces as "apikey invalid".
+
+Rules:
+- Base URL is `https://api.anthropic.com` (or empty) → key stays
+  `ANTHROPIC_API_KEY`.
+- Base URL is anything else and no `ANTHROPIC_AUTH_TOKEN` is set → the key
+  value is copied to `ANTHROPIC_AUTH_TOKEN` and `ANTHROPIC_API_KEY` is removed.
+- An explicit `ANTHROPIC_AUTH_TOKEN` in the profile always wins.

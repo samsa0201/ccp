@@ -42,26 +42,47 @@ func runRoot(cmd *cobra.Command, args []string) error {
 	}
 
 	if profileName == "" {
-		result, err := tui.Run(cfg)
-		if err != nil {
-			return err
-		}
+		// Interactive loop: the TUI handles everything — the main list,
+		// profile selection, the add form, and remove confirmation. Editor
+		// flows (edit profile, open config) leave the TUI to run a blocking
+		// editor, then restart it with a freshly loaded config so the
+		// updated state is reflected.
+		for {
+			result, err := tui.Run(cfg)
+			if err != nil {
+				return err
+			}
 
-		switch result.Action {
-		case tui.ActionNone:
-			return nil
-		case tui.ActionLaunch:
-			return launchProfile(cfg, result.Profile, extraArgs)
-		case tui.ActionAdd:
-			return runAdd(cmd, nil)
-		case tui.ActionEdit:
-			return runEditInteractive(cfg)
-		case tui.ActionRemove:
-			return runRemoveInteractive(cfg)
-		case tui.ActionConfig:
-			return runConfigOpen()
+			switch result.Action {
+			case tui.ActionNone:
+				return nil
+			case tui.ActionLaunch:
+				return launchProfile(cfg, result.Profile, extraArgs)
+			case tui.ActionAdd:
+				if err := saveNewProfile(cfg, result.Profile, result.AddProfile); err != nil {
+					return err
+				}
+			case tui.ActionEdit:
+				if err := editProfile(cfg, result.Profile); err != nil {
+					return err
+				}
+			case tui.ActionRemove:
+				if err := removeProfile(cfg, result.Profile); err != nil {
+					return err
+				}
+			case tui.ActionConfig:
+				if err := runConfigOpen(); err != nil {
+					return err
+				}
+			}
+
+			// Any mutation (add/edit/remove/config) invalidates the loaded
+			// config; reload before drawing the TUI again.
+			cfg, err = config.Load()
+			if err != nil {
+				return fmt.Errorf("reloading config: %w", err)
+			}
 		}
-		return nil
 	}
 
 	if !cfg.HasProfile(profileName) {

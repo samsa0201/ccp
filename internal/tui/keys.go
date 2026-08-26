@@ -9,6 +9,13 @@ type keyMap struct {
 	Filter key.Binding
 	Quit   key.Binding
 	Escape key.Binding
+
+	// Sub-screens (add form, remove confirm).
+	Submit    key.Binding
+	NextField key.Binding
+	PrevField key.Binding
+	Confirm   key.Binding
+	Cancel    key.Binding
 }
 
 var keys = keyMap{
@@ -34,6 +41,26 @@ var keys = keyMap{
 	),
 	Escape: key.NewBinding(
 		key.WithKeys("esc"),
-		key.WithHelp("esc", "clear filter"),
+		key.WithHelp("esc", "back"),
+	),
+	Submit: key.NewBinding(
+		key.WithKeys("enter"),
+		key.WithHelp("enter", "submit"),
+	),
+	NextField: key.NewBinding(
+		key.WithKeys("tab", "down", "j"),
+		key.WithHelp("tab", "next field"),
+	),
+	PrevField: key.NewBinding(
+		key.WithKeys("shift+tab", "up", "k"),
+		key.WithHelp("shift+tab", "prev field"),
+	),
+	Confirm: key.NewBinding(
+		key.WithKeys("y", "Y"),
+		key.WithHelp("y", "yes"),
+	),
+	Cancel: key.NewBinding(
+		key.WithKeys("n", "N"),
+		key.WithHelp("n", "no"),
 	),
 }

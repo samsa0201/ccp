@@ -67,6 +67,13 @@ var (
 
 	styleFilterInput = lipgloss.NewStyle().
 				Foreground(colorFg)
+
+	styleError = lipgloss.NewStyle().
+			Foreground(colorRed).
+			Bold(true)
+
+	styleWarning = lipgloss.NewStyle().
+			Foreground(colorAmber)
 )
 
 type badgeKind int
