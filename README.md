@@ -2,6 +2,18 @@
 
 Launch Claude Code with preset environment variables and CLI flags.
 
+Switching Claude Code between providers (your subscription, OpenRouter, a local Ollama model) means juggling
+`ANTHROPIC_*` variables and flags by hand. `ccp` keeps each setup as a named profile and launches it in one command,
+or from an interactive menu.
+
+## Features
+
+- **Profiles in one YAML file:** environment variables, extra CLI flags and a working directory per profile.
+- **Interactive TUI** (Bubble Tea) when run without arguments; direct launch with `ccp <profile>`.
+- **Pass-through arguments:** everything after `--` goes to `claude` unchanged.
+- **Manage from the CLI:** list, add, edit in `$EDITOR`, remove.
+- **Distributed** through a Homebrew tap and `go install`.
+
 ## Install
 
 ### Homebrew
@@ -87,3 +99,6 @@ Rules:
 - Base URL is anything else and no `ANTHROPIC_AUTH_TOKEN` is set → the key
   value is copied to `ANTHROPIC_AUTH_TOKEN` and `ANTHROPIC_API_KEY` is removed.
 - An explicit `ANTHROPIC_AUTH_TOKEN` in the profile always wins.
+
+Profile fields: `description`, `env` (variables set for the claude process), `flags` (extra CLI arguments) and
+`working_dir` (where claude starts). Keep API keys out of shared dotfiles; the file lives only on your machine.
